@@ -340,11 +340,13 @@ function updateHazards() {
         hazard.y += Math.sin(
             animationTime * 0.002 + hazard.phase
         ) * 0.25;
-
-        if (hazard.x < 100 || hazard.x > 900) {
-            hazard.speed *= -1;
-        }
-
+if (hazard.x < 100) {
+    hazard.x = 100;
+    hazard.speed = Math.abs(hazard.speed);
+} else if (hazard.x > 900) {
+    hazard.x = 900;
+    hazard.speed = -Math.abs(hazard.speed);
+}
     });
 
 }
