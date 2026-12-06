@@ -1149,6 +1149,26 @@ canvas.addEventListener("click", event => {
 
         if (mouseX < WIDTH / 2) {
 
+        canvas.addEventListener("pointerdown", event => {
+
+    if (status !== "playing") return;
+
+    if (event.button !== 0) return;
+
+    event.preventDefault();
+
+    const rect = canvas.getBoundingClientRect();
+
+    const scaleX = WIDTH / rect.width;
+    const scaleY = HEIGHT / rect.height;
+
+    const pointerX = (event.clientX - rect.left) * scaleX;
+    const pointerY = (event.clientY - rect.top) * scaleY;
+
+    if (pointerY < 340) {
+
+        if (pointerX < WIDTH / 2) {
+
             changeRotation(-5);
 
         } else {
