@@ -930,19 +930,25 @@ function update() {
 
         updateParticles();
 
-        // Periodic external jolts.
-        if (animationTime - lastJoltTime > 180) {
+     // Periodic external jolts with controlled platform tilt.
+if (animationTime - lastJoltTime > 180) {
 
-            const level = levels[currentLevel];
+    const level = levels[currentLevel];
 
-            platformTilt += random(
-                -level.joltStrength,
-                level.joltStrength
-            );
+    const jolt = random(
+        -level.joltStrength,
+        level.joltStrength
+    );
 
-            lastJoltTime = animationTime;
+    platformTilt = clamp(
+        platformTilt + jolt,
+        -35,
+        35
+    );
 
-        }
+    lastJoltTime = animationTime;
+
+}
 
         checkCollisions();
 
