@@ -1067,7 +1067,6 @@ document.addEventListener("keydown", event => {
     ) {
 
         event.preventDefault();
-
         changeRotation(-5);
 
     }
@@ -1078,7 +1077,6 @@ document.addEventListener("keydown", event => {
     ) {
 
         event.preventDefault();
-
         changeRotation(5);
 
     }
@@ -1087,12 +1085,14 @@ document.addEventListener("keydown", event => {
 
         event.preventDefault();
 
-        activateMechanism();
+        // Activate only once per key press.
+        if (!event.repeat) {
+            activateMechanism();
+        }
 
     }
 
 });
-
 
 // ==========================================
 // BUTTON CONTROLS
