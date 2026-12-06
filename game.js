@@ -263,11 +263,19 @@ function activateMechanism() {
 
     }
 
-    // Supply decreases with poor balancing.
-    supply -= imbalance * 0.035;
+   // Reward balanced supply throughput.
+if (imbalance <= 30) {
 
-    supply = clamp(supply, 0, 100);
+    supply += 2;
 
+} else {
+
+    // Reduce supply when the output chutes are unbalanced.
+    supply -= imbalance * 0.05;
+
+}
+
+supply = clamp(supply, 0, 100);
     // Reset ring gradually after activation.
     ringAngle *= 0.35;
 
