@@ -193,21 +193,28 @@ button {
 
 .control-buttons button {
     min-width: 190px;
-    padding: 14px 18px;
-    border: 1px solid #43bfe7;
-    border-radius: 8px;
-    background: linear-gradient(145deg, #176184, #10405d);
-    color: white;
+    padding: 15px 20px;
+    border: 1px solid #65dafa;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #207da3, #10405d);
+    color: #ffffff;
     font-weight: bold;
-    font-size: 13px;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px #0005;
+    transition: all 0.3s ease;
 }
 
 .control-buttons button:hover {
-    background: #218bb5;
-    box-shadow: 0 0 15px #32cfff88;
-    transform: translateY(-2px);
+    background: linear-gradient(145deg, #35b6df, #176184);
+    box-shadow: 0 0 20px #32cfff99;
+    transform: translateY(-3px);
 }
 
+.control-buttons button:active {
+    transform: scale(0.95);
+    box-shadow: 0 0 10px #32cfff66;
+}
 .control-buttons button:active {
     transform: scale(0.97);
 }
