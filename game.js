@@ -511,8 +511,14 @@ function updateHUD() {
     supplyDisplay.textContent =
         Math.round(supply) + "%";
 
-    hazardDisplay.textContent =
-        hazards.length;
+    const remainingHazards =
+    hazards.filter(hazard => !hazard.hit).length;
+
+hazardDisplay.textContent =
+    remainingHazards;
+
+hazardDisplay.style.color =
+    remainingHazards > 0 ? "#ffb86b" : "#8dfaff";
 
     scoreDisplay.textContent = score;
 
