@@ -552,10 +552,13 @@ function completeLevel() {
 
     if (currentLevel < levels.length - 1) {
 
-        gameTitle.textContent = "LEVEL COMPLETED!";
+      gameTitle.textContent =
+    level.name + " COMPLETED!";
 
-        message.textContent =
-            "Excellent! Preparing the next cryogenic vault.";
+message.textContent =
+    "Excellent! Next challenge: " +
+    levels[currentLevel + 1].name +
+    ". Get ready for the next vault!";
 
         setTimeout(() => {
 
