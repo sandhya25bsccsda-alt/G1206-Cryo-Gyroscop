@@ -551,15 +551,16 @@ function completeLevel() {
     createParticles(500, 250, "#8dfaff", 45);
 
     if (currentLevel < levels.length - 1) {
+const completedLevel = levels[currentLevel];
+const nextLevel = levels[currentLevel + 1];
 
-      gameTitle.textContent =
-    level.name + " COMPLETED!";
+gameTitle.textContent =
+    completedLevel.name + " COMPLETED!";
 
 message.textContent =
     "Excellent! Next challenge: " +
-    levels[currentLevel + 1].name +
+    nextLevel.name +
     ". Get ready for the next vault!";
-
         setTimeout(() => {
 
             if (status !== "levelComplete") return;
