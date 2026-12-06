@@ -166,8 +166,9 @@ function createHazards() {
             x: random(170, 830),
             y: random(280, 440),
             radius: random(18, 27),
-            speed: random(0.8, 1.7) *
-                (Math.random() < 0.5 ? -1 : 1),
+          speed: random(0.8, 1.7) *
+    level.difficulty *
+    (Math.random() < 0.5 ? -1 : 1),
             phase: random(0, Math.PI * 2),
             hit: false
         });
