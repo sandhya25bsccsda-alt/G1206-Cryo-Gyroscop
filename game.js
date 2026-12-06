@@ -1192,11 +1192,19 @@ canvas.addEventListener("click", event => {
 
 function restartGame() {
 
+    // Reset level and score.
     currentLevel = 0;
-
     score = 0;
 
+    // Reset game timing.
+    animationTime = 0;
+    lastJoltTime = 0;
+
+    // Start a fresh game.
     startLevel();
+
+    // Refresh the displayed information.
+    updateHUD();
 
 }
 
