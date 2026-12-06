@@ -608,9 +608,23 @@ function gameOver() {
 
 function checkGameStatus() {
 
-    if (stability <= 0 || supply <= 0) {
+    if (stability <= 0 && supply <= 0) {
 
         gameOver();
+        message.textContent =
+            "SYSTEM FAILURE! Stability and supply are depleted.";
+
+    } else if (stability <= 0) {
+
+        gameOver();
+        message.textContent =
+            "SYSTEM FAILURE! The platform has lost all stability.";
+
+    } else if (supply <= 0) {
+
+        gameOver();
+        message.textContent =
+            "SYSTEM FAILURE! The cryogenic supply has been depleted.";
 
     }
 
