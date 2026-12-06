@@ -416,9 +416,11 @@ function checkCollisions() {
 
             hazard.hit = true;
 
-            stability -= 12;
-            supply -= 5;
+     // Increase collision damage according to level difficulty.
+const damageMultiplier = levels[currentLevel].difficulty;
 
+stability -= 12 * damageMultiplier;
+supply -= 5 * damageMultiplier;
             createParticles(
                 hazard.x,
                 hazard.y,
