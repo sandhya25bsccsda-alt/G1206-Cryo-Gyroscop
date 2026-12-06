@@ -369,20 +369,50 @@ function checkCollisions() {
 
     if (status !== "playing") return;
 
-    const platformX = 500;
-    const platformY = 390;
+    const centerX = 500;
+    const centerY = 410;
+    const halfLength = 260;
+
+    const angle = platformTilt * Math.PI / 180;
+
+    const dx = Math.cos(angle) * halfLength;
+    const dy = Math.sin(angle) * halfLength;
+
+    const startX = centerX - dx;
+    const startY = centerY - dy;
+    const endX = centerX + dx;
+    const endY = centerY + dy;
 
     hazards.forEach(hazard => {
 
+        if (hazard.hit) return;
+
+        const segmentX = endX - startX;
+        const segmentY = endY - startY;
+
+        const lengthSquared =
+            segmentX * segmentX +
+            segmentY * segmentY;
+
+        const projection = clamp(
+            ((hazard.x - startX) * segmentX +
+             (hazard.y - startY) * segmentY) /
+            lengthSquared,
+            0,
+            1
+        );
+
+        const closestX = startX + projection * segmentX;
+        const closestY = startY + projection * segmentY;
+
         const collision = distance(
-            platformX + platformTilt * 2,
-            platformY,
+            closestX,
+            closestY,
             hazard.x,
             hazard.y
         );
 
-        if (collision < hazard.radius + 35 &&
-            !hazard.hit) {
+        if (collision < hazard.radius + 12) {
 
             hazard.hit = true;
 
