@@ -166,9 +166,8 @@ function createHazards() {
             x: random(170, 830),
             y: random(280, 440),
             radius: random(18, 27),
-          speed: random(0.8, 1.7) *
-    level.difficulty *
-    (Math.random() < 0.5 ? -1 : 1),
+            speed: random(0.8, 1.7) *
+                (Math.random() < 0.5 ? -1 : 1),
             phase: random(0, Math.PI * 2),
             hit: false
         });
@@ -263,19 +262,11 @@ function activateMechanism() {
 
     }
 
-   // Reward balanced supply throughput.
-if (imbalance <= 30) {
+    // Supply decreases with poor balancing.
+    supply -= imbalance * 0.035;
 
-    supply += 2;
+    supply = clamp(supply, 0, 100);
 
-} else {
-
-    // Reduce supply when the output chutes are unbalanced.
-    supply -= imbalance * 0.05;
-
-}
-
-supply = clamp(supply, 0, 100);
     // Reset ring gradually after activation.
     ringAngle *= 0.35;
 
@@ -317,30 +308,22 @@ supply = clamp(supply, 0, 100);
 
 function stabilizePlatform() {
 
-   function stabilizePlatform() {
-
     if (status !== "playing") return;
 
     const level = levels[currentLevel];
 
-    // Gradually reduce platform tilt.
     platformTilt *= 0.97;
 
     if (Math.abs(platformTilt) > level.maxTilt) {
 
-        // Reduce stability when the platform is unsafe.
         stability -= 0.04 * level.difficulty;
-
-    } else {
-
-        // Slowly recover stability when the platform is safe.
-        stability += 0.015;
 
     }
 
     stability = clamp(stability, 0, 100);
 
 }
+
 
 // ==========================================
 // FROST HAZARD MOVEMENT
@@ -357,13 +340,11 @@ function updateHazards() {
         hazard.y += Math.sin(
             animationTime * 0.002 + hazard.phase
         ) * 0.25;
-if (hazard.x < 100) {
-    hazard.x = 100;
-    hazard.speed = Math.abs(hazard.speed);
-} else if (hazard.x > 900) {
-    hazard.x = 900;
-    hazard.speed = -Math.abs(hazard.speed);
-}
+
+        if (hazard.x < 100 || hazard.x > 900) {
+            hazard.speed *= -1;
+        }
+
     });
 
 }
@@ -377,58 +358,26 @@ function checkCollisions() {
 
     if (status !== "playing") return;
 
-    const centerX = 500;
-    const centerY = 410;
-    const halfLength = 260;
-
-    const angle = platformTilt * Math.PI / 180;
-
-    const dx = Math.cos(angle) * halfLength;
-    const dy = Math.sin(angle) * halfLength;
-
-    const startX = centerX - dx;
-    const startY = centerY - dy;
-    const endX = centerX + dx;
-    const endY = centerY + dy;
+    const platformX = 500;
+    const platformY = 390;
 
     hazards.forEach(hazard => {
 
-        if (hazard.hit) return;
-
-        const segmentX = endX - startX;
-        const segmentY = endY - startY;
-
-        const lengthSquared =
-            segmentX * segmentX +
-            segmentY * segmentY;
-
-        const projection = clamp(
-            ((hazard.x - startX) * segmentX +
-             (hazard.y - startY) * segmentY) /
-            lengthSquared,
-            0,
-            1
-        );
-
-        const closestX = startX + projection * segmentX;
-        const closestY = startY + projection * segmentY;
-
         const collision = distance(
-            closestX,
-            closestY,
+            platformX + platformTilt * 2,
+            platformY,
             hazard.x,
             hazard.y
         );
 
-        if (collision < hazard.radius + 12) {
+        if (collision < hazard.radius + 35 &&
+            !hazard.hit) {
 
             hazard.hit = true;
 
-     // Increase collision damage according to level difficulty.
-const damageMultiplier = levels[currentLevel].difficulty;
+            stability -= 12;
+            supply -= 5;
 
-stability -= 12 * damageMultiplier;
-supply -= 5 * damageMultiplier;
             createParticles(
                 hazard.x,
                 hazard.y,
@@ -511,14 +460,8 @@ function updateHUD() {
     supplyDisplay.textContent =
         Math.round(supply) + "%";
 
-    const remainingHazards =
-    hazards.filter(hazard => !hazard.hit).length;
-
-hazardDisplay.textContent =
-    remainingHazards;
-
-hazardDisplay.style.color =
-    remainingHazards > 0 ? "#ffb86b" : "#8dfaff";
+    hazardDisplay.textContent =
+        hazards.length;
 
     scoreDisplay.textContent = score;
 
@@ -557,16 +500,12 @@ function completeLevel() {
     createParticles(500, 250, "#8dfaff", 45);
 
     if (currentLevel < levels.length - 1) {
-const completedLevel = levels[currentLevel];
-const nextLevel = levels[currentLevel + 1];
 
-gameTitle.textContent =
-    completedLevel.name + " COMPLETED!";
+        gameTitle.textContent = "LEVEL COMPLETED!";
 
-message.textContent =
-    "Excellent! Next challenge: " +
-    nextLevel.name +
-    ". Get ready for the next vault!";
+        message.textContent =
+            "Excellent! Preparing the next cryogenic vault.";
+
         setTimeout(() => {
 
             if (status !== "levelComplete") return;
@@ -614,23 +553,9 @@ function gameOver() {
 
 function checkGameStatus() {
 
-    if (stability <= 0 && supply <= 0) {
+    if (stability <= 0 || supply <= 0) {
 
         gameOver();
-        message.textContent =
-            "SYSTEM FAILURE! Stability and supply are depleted.";
-
-    } else if (stability <= 0) {
-
-        gameOver();
-        message.textContent =
-            "SYSTEM FAILURE! The platform has lost all stability.";
-
-    } else if (supply <= 0) {
-
-        gameOver();
-        message.textContent =
-            "SYSTEM FAILURE! The cryogenic supply has been depleted.";
 
     }
 
@@ -1005,25 +930,19 @@ function update() {
 
         updateParticles();
 
-     // Periodic external jolts with controlled platform tilt.
-if (animationTime - lastJoltTime > 180) {
+        // Periodic external jolts.
+        if (animationTime - lastJoltTime > 180) {
 
-    const level = levels[currentLevel];
+            const level = levels[currentLevel];
 
-    const jolt = random(
-        -level.joltStrength,
-        level.joltStrength
-    );
+            platformTilt += random(
+                -level.joltStrength,
+                level.joltStrength
+            );
 
-    platformTilt = clamp(
-        platformTilt + jolt,
-        -35,
-        35
-    );
+            lastJoltTime = animationTime;
 
-    lastJoltTime = animationTime;
-
-}
+        }
 
         checkCollisions();
 
@@ -1067,6 +986,7 @@ document.addEventListener("keydown", event => {
     ) {
 
         event.preventDefault();
+
         changeRotation(-5);
 
     }
@@ -1077,6 +997,7 @@ document.addEventListener("keydown", event => {
     ) {
 
         event.preventDefault();
+
         changeRotation(5);
 
     }
@@ -1085,14 +1006,12 @@ document.addEventListener("keydown", event => {
 
         event.preventDefault();
 
-        // Activate only once per key press.
-        if (!event.repeat) {
-            activateMechanism();
-        }
+        activateMechanism();
 
     }
 
 });
+
 
 // ==========================================
 // BUTTON CONTROLS
@@ -1149,26 +1068,6 @@ canvas.addEventListener("click", event => {
 
         if (mouseX < WIDTH / 2) {
 
-        canvas.addEventListener("pointerdown", event => {
-
-    if (status !== "playing") return;
-
-    if (event.button !== 0) return;
-
-    event.preventDefault();
-
-    const rect = canvas.getBoundingClientRect();
-
-    const scaleX = WIDTH / rect.width;
-    const scaleY = HEIGHT / rect.height;
-
-    const pointerX = (event.clientX - rect.left) * scaleX;
-    const pointerY = (event.clientY - rect.top) * scaleY;
-
-    if (pointerY < 340) {
-
-        if (pointerX < WIDTH / 2) {
-
             changeRotation(-5);
 
         } else {
@@ -1192,19 +1091,11 @@ canvas.addEventListener("click", event => {
 
 function restartGame() {
 
-    // Reset level and score.
     currentLevel = 0;
+
     score = 0;
 
-    // Reset game timing.
-    animationTime = 0;
-    lastJoltTime = 0;
-
-    // Start a fresh game.
     startLevel();
-
-    // Refresh the displayed information.
-    updateHUD();
 
 }
 
