@@ -249,14 +249,27 @@ button {
 
 .action-buttons button {
     min-width: 180px;
-    padding: 14px 25px;
-    border: none;
-    border-radius: 8px;
-    background: linear-gradient(145deg, #42d6e9, #1685b5);
+    padding: 15px 28px;
+    border: 1px solid #8af0ff;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #62eaff, #1685b5);
     color: #061b29;
     font-size: 14px;
     font-weight: bold;
     letter-spacing: 1px;
+    box-shadow: 0 5px 15px #00cfff44;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.action-buttons button:hover {
+    background: linear-gradient(135deg, #a0f5ff, #25a9d5);
+    box-shadow: 0 0 22px #32cfff99;
+    transform: translateY(-3px);
+}
+
+.action-buttons button:active {
+    transform: scale(0.96);
 }
 
 .action-buttons button:hover {
