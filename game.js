@@ -308,22 +308,30 @@ function activateMechanism() {
 
 function stabilizePlatform() {
 
+   function stabilizePlatform() {
+
     if (status !== "playing") return;
 
     const level = levels[currentLevel];
 
+    // Gradually reduce platform tilt.
     platformTilt *= 0.97;
 
     if (Math.abs(platformTilt) > level.maxTilt) {
 
+        // Reduce stability when the platform is unsafe.
         stability -= 0.04 * level.difficulty;
+
+    } else {
+
+        // Slowly recover stability when the platform is safe.
+        stability += 0.015;
 
     }
 
     stability = clamp(stability, 0, 100);
 
 }
-
 
 // ==========================================
 // FROST HAZARD MOVEMENT
