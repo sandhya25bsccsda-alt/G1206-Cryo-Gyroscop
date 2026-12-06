@@ -74,19 +74,12 @@ button {
 }
 
 .hud-item {
-    background: linear-gradient(145deg, #1b4961cc, #0b2233dd);
-    border: 1px solid #43bfe7;
-    border-radius: 14px;
-    padding: 18px 8px;
+    background: linear-gradient(145deg, #15364b, #0b2233);
+    border: 1px solid #28617d;
+    border-radius: 10px;
+    padding: 15px 8px;
     text-align: center;
-    box-shadow: 0 6px 20px #0006, 0 0 12px #32cfff22;
-    backdrop-filter: blur(8px);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.hud-item:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 9px 24px #0008, 0 0 18px #32cfff66;
+    box-shadow: 0 5px 15px #0005;
 }
 
 .hud-item span {
@@ -108,17 +101,11 @@ button {
 ===================================== */
 
 .game-panel {
-    background: linear-gradient(145deg, #102b3d, #071827);
-    border: 2px solid #43bfe7;
-    border-radius: 18px;
+    background: #0b1e2b;
+    border: 2px solid #28617d;
+    border-radius: 14px;
     overflow: hidden;
-    box-shadow: 0 0 30px #159ac055, inset 0 0 20px #32cfff12;
-    transition: box-shadow 0.3s ease, border-color 0.3s ease;
-}
-
-.game-panel:hover {
-    border-color: #83f0ff;
-    box-shadow: 0 0 38px #32cfff66, inset 0 0 22px #32cfff18;
+    box-shadow: 0 0 25px #159ac044;
 }
 
 .canvas-wrapper {
@@ -131,32 +118,28 @@ button {
     display: block;
     width: 100%;
     height: auto;
-    background: linear-gradient(180deg, #102b3d, #071827);
-    border: 1px solid #28617d;
-    box-shadow: inset 0 0 25px #159ac022;
+    background: #0b1e2b;
     touch-action: manipulation;
 }
 
 .game-message {
     text-align: center;
-    padding: 24px 18px;
-    background: linear-gradient(120deg, #0b263b, #176080, #0b263b);
-    border-top: 1px solid #43bfe7;
-    box-shadow: inset 0 4px 15px #32cfff18;
+    padding: 20px 15px;
+    background: linear-gradient(90deg, #102c40, #17445a, #102c40);
+    border-top: 1px solid #28617d;
 }
 
 .game-message h2 {
-    color: #9af3ff;
-    font-size: 23px;
-    margin-bottom: 10px;
+    color: #75e4ff;
+    font-size: 21px;
+    margin-bottom: 8px;
     letter-spacing: 2px;
-    text-shadow: 0 0 12px #32cfff88;
 }
 
 .game-message p {
-    color: #d4edf7;
+    color: #c2dce9;
     font-size: 14px;
-    line-height: 1.7;
+    line-height: 1.5;
 }
 
 /* =====================================
@@ -164,20 +147,14 @@ button {
 ===================================== */
 
 .mechanism-panel {
-    margin-top: 24px;
-    padding: 26px;
-    background: linear-gradient(145deg, #153b52, #091e2e);
-    border: 1px solid #43bfe7;
-    border-radius: 16px;
+    margin-top: 20px;
+    padding: 22px;
+    background: #102a3b;
+    border: 1px solid #28617d;
+    border-radius: 12px;
     text-align: center;
-    box-shadow: 0 8px 22px #0006, inset 0 0 18px #32cfff12;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.mechanism-panel:hover {
-    border-color: #83f0ff;
-    box-shadow: 0 10px 28px #0008, 0 0 16px #32cfff33;
-}
 .mechanism-panel h2 {
     color: #78dfff;
     font-size: 19px;
@@ -195,28 +172,21 @@ button {
 
 .control-buttons button {
     min-width: 190px;
-    padding: 15px 20px;
-    border: 1px solid #65dafa;
-    border-radius: 10px;
-    background: linear-gradient(145deg, #207da3, #10405d);
-    color: #ffffff;
+    padding: 14px 18px;
+    border: 1px solid #43bfe7;
+    border-radius: 8px;
+    background: linear-gradient(145deg, #176184, #10405d);
+    color: white;
     font-weight: bold;
-    font-size: 14px;
-    letter-spacing: 0.5px;
-    box-shadow: 0 4px 12px #0005;
-    transition: all 0.3s ease;
+    font-size: 13px;
 }
 
 .control-buttons button:hover {
-    background: linear-gradient(145deg, #35b6df, #176184);
-    box-shadow: 0 0 20px #32cfff99;
-    transform: translateY(-3px);
+    background: #218bb5;
+    box-shadow: 0 0 15px #32cfff88;
+    transform: translateY(-2px);
 }
 
-.control-buttons button:active {
-    transform: scale(0.95);
-    box-shadow: 0 0 10px #32cfff66;
-}
 .control-buttons button:active {
     transform: scale(0.97);
 }
@@ -251,27 +221,14 @@ button {
 
 .action-buttons button {
     min-width: 180px;
-    padding: 15px 28px;
-    border: 1px solid #8af0ff;
-    border-radius: 10px;
-    background: linear-gradient(135deg, #62eaff, #1685b5);
+    padding: 14px 25px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(145deg, #42d6e9, #1685b5);
     color: #061b29;
     font-size: 14px;
     font-weight: bold;
     letter-spacing: 1px;
-    box-shadow: 0 5px 15px #00cfff44;
-    transition: all 0.3s ease;
-    cursor: pointer;
-}
-
-.action-buttons button:hover {
-    background: linear-gradient(135deg, #a0f5ff, #25a9d5);
-    box-shadow: 0 0 22px #32cfff99;
-    transform: translateY(-3px);
-}
-
-.action-buttons button:active {
-    transform: scale(0.96);
 }
 
 .action-buttons button:hover {
@@ -295,18 +252,12 @@ button {
 
 .instructions {
     margin-top: 25px;
-    padding: 28px;
-    background: linear-gradient(145deg, #15384d, #0b2233);
-    border: 1px solid #3b91b5;
-    border-radius: 14px;
-    box-shadow: 0 8px 22px #0005, 0 0 14px #159ac022;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    padding: 25px;
+    background: #102a3b;
+    border: 1px solid #28617d;
+    border-radius: 12px;
 }
 
-.instructions:hover {
-    border-color: #65dafa;
-    box-shadow: 0 8px 25px #0007, 0 0 18px #32cfff44;
-}
 .instructions h2 {
     color: #78dfff;
     font-size: 20px;
@@ -335,13 +286,10 @@ button {
 
 footer {
     text-align: center;
-    padding: 30px 10px 15px;
-    color: #9bc8dc;
+    padding: 25px 10px 10px;
+    color: #7196aa;
     font-size: 12px;
-    letter-spacing: 1.5px;
-    border-top: 1px solid #28617d;
-    margin-top: 30px;
-    text-shadow: 0 0 8px #32cfff44;
+    letter-spacing: 1px;
 }
 
 /* =====================================
