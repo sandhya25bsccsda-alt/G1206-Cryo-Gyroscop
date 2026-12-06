@@ -8,7 +8,7 @@
 
 ## About the Game
 
-Cryo Gyroscope is a 2D strategy game set inside futuristic cryogenic storage vaults.
+❄ CRYO GYROSCOPE ❄ is a 2D strategy game set inside futuristic cryogenic storage vaults.
 
 Players control frost-valve gyroscope arrays by rotating gimbal rings and managing gyroscope precession. The main objective is to stabilize tilting platforms against external jolts while balancing supply throughput between two competing output chutes.
 
